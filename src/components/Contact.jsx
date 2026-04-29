@@ -2,9 +2,17 @@ import { personal } from "../data";
 
 export default function Contact() {
   return (
-    <section>
+    <section id="contact">
       <h2>Contact</h2>
-      <p>{personal.email}</p>
+
+      <p style={{ textAlign: "center" }}>
+        Email: {personal.email}
+      </p>
+
+      <div style={{ textAlign: "center", marginTop: "10px" }}>
+        <a href={personal.github} target="_blank">GitHub</a>
+        <a href={personal.linkedin} target="_blank">LinkedIn</a>
+      </div>
     </section>
   );
-}   
+}

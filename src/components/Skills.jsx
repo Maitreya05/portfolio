@@ -8,12 +8,13 @@ export default function Skills() {
       <div style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: "10px"
+        gap: "12px",
+        justifyContent: "center"
       }}>
         {skills.map((s, i) => (
           <span key={i} style={{
             border: "1px solid #444",
-            padding: "8px 12px",
+            padding: "8px 14px",
             borderRadius: "20px"
           }}>
             {s}
