@@ -1,11 +1,20 @@
 import { personal } from "../data";
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
   const roles = ["Full Stack", "MERN", "AI Systems", "Developer"];
   const [index, setIndex] = useState(0);
 
+  const titleRef = useRef(null);
+  const subtitleRef = useRef(null);
+  const sectionRef = useRef(null);
+
+  // Role rotation
   useEffect(() => {
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % roles.length);
@@ -13,18 +22,47 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
+  // GSAP Animations (FIXED)
+  useEffect(() => {
+    // Title animation
+    gsap.fromTo(
+      titleRef.current,
+      { opacity: 0, y: 60 },
+      { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
+    );
+
+    // Subtitle animation
+    gsap.fromTo(
+      subtitleRef.current,
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, delay: 0.4, duration: 1, ease: "power3.out" }
+    );
+
+    // Parallax (subtle)
+    gsap.to(sectionRef.current, {
+      y: 50,
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top top",
+        scrub: true,
+      },
+    });
+  }, []);
+
   return (
-    <section id="home" style={{ textAlign: "center", paddingTop: "140px" }}>
+    <section
+      id="home"
+      ref={sectionRef}
+      style={{ textAlign: "center", paddingTop: "140px" }}
+    >
 
-      <motion.h1
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
+      {/* Name */}
+      <h1 ref={titleRef} style={{ color: "#fff" }}>
         {personal.name}
-      </motion.h1>
+      </h1>
 
-      <h2 style={{ color: "#aaa", minHeight: "30px" }}>
+      {/* Role animation */}
+      <h2 ref={subtitleRef} style={{ color: "#aaa", minHeight: "30px" }}>
         A{" "}
         <AnimatePresence mode="wait">
           <motion.span
@@ -41,6 +79,7 @@ export default function Home() {
         Developer
       </h2>
 
+      {/* Description */}
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -50,6 +89,7 @@ export default function Home() {
         Building scalable web applications and AI-powered systems with focus on real-world problem solving.
       </motion.p>
 
+      {/* Buttons */}
       <div style={{ marginTop: "30px" }}>
         <a
           href={personal.github}
@@ -59,7 +99,8 @@ export default function Home() {
             borderRadius: "30px",
             background: "#fff",
             color: "#000",
-            fontWeight: "500"
+            fontWeight: "500",
+            transition: "0.3s"
           }}
         >
           GitHub

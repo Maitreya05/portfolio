@@ -1,10 +1,34 @@
 import { projects } from "../data";
 import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Projects() {
+  const cardsRef = useRef([]);
+
+  useEffect(() => {
+    cardsRef.current.forEach((card) => {
+      gsap.fromTo(
+        card,
+        { opacity: 0, y: 60 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+          },
+        }
+      );
+    });
+  }, []);
+
   return (
     <section id="projects">
-
       <h2>Projects</h2>
 
       <div style={{
@@ -16,13 +40,11 @@ export default function Projects() {
         {projects.map((p, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            ref={(el) => (cardsRef.current[i] = el)}
             whileHover={{
               scale: 1.05,
               boxShadow: "0 15px 40px rgba(0,0,0,0.6)"
             }}
-            transition={{ duration: 0.3 }}
             style={{
               background: "#1a1a1a",
               padding: "24px",
@@ -43,10 +65,7 @@ export default function Projects() {
 
             <h3>{p.title}</h3>
             <p>{p.desc}</p>
-
-            <p style={{ fontSize: "14px", color: "#888" }}>
-              {p.tech}
-            </p>
+            <p style={{ fontSize: "14px", color: "#888" }}>{p.tech}</p>
 
             <div style={{ marginTop: "12px" }}>
               {p.github && <a href={p.github} target="_blank">GitHub</a>}
@@ -57,7 +76,6 @@ export default function Projects() {
         ))}
 
       </div>
-
     </section>
   );
 }
