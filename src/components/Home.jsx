@@ -14,7 +14,7 @@ export default function Home() {
   }, []);
 
   return (
-    <section style={{ textAlign: "center", paddingTop: "120px" }}>
+    <section id="home" style={{ textAlign: "center", paddingTop: "140px" }}>
 
       <motion.h1
         initial={{ opacity: 0, y: 50 }}
@@ -47,7 +47,7 @@ export default function Home() {
         transition={{ delay: 0.7 }}
         style={{ maxWidth: "600px", margin: "20px auto" }}
       >
-        Full-stack developer building AI-powered systems and scalable web applications.
+        Building scalable web applications and AI-powered systems with focus on real-world problem solving.
       </motion.p>
 
       <div style={{ marginTop: "30px" }}>
@@ -55,15 +55,12 @@ export default function Home() {
           href={personal.github}
           target="_blank"
           style={{
-            padding: "12px 24px",
-            borderRadius: "25px",
+            padding: "12px 26px",
+            borderRadius: "30px",
             background: "#fff",
             color: "#000",
-            fontWeight: "500",
-            transition: "0.3s"
+            fontWeight: "500"
           }}
-          onMouseOver={(e) => e.target.style.opacity = 0.8}
-          onMouseOut={(e) => e.target.style.opacity = 1}
         >
           GitHub
         </a>
@@ -71,13 +68,13 @@ export default function Home() {
         <a
           href="#projects"
           style={{
-            padding: "12px 24px",
-            borderRadius: "25px",
+            padding: "12px 26px",
+            borderRadius: "30px",
             border: "1px solid #444",
             marginLeft: "10px"
           }}
         >
-          View Projects
+          Projects
         </a>
       </div>
 

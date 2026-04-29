@@ -10,7 +10,7 @@ export default function Projects() {
       <div style={{
         display: "grid",
         gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-        gap: "20px"
+        gap: "25px"
       }}>
 
         {projects.map((p, i) => (
@@ -20,13 +20,13 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             whileHover={{
               scale: 1.05,
-              boxShadow: "0 10px 30px rgba(0,0,0,0.5)"
+              boxShadow: "0 15px 40px rgba(0,0,0,0.6)"
             }}
             transition={{ duration: 0.3 }}
             style={{
               background: "#1a1a1a",
               padding: "24px",
-              borderRadius: "16px",
+              borderRadius: "18px",
               border: "1px solid #2a2a2a"
             }}
           >
@@ -36,7 +36,7 @@ export default function Projects() {
               alt=""
               style={{
                 width: "100%",
-                borderRadius: "10px",
+                borderRadius: "12px",
                 marginBottom: "15px"
               }}
             />
@@ -48,9 +48,8 @@ export default function Projects() {
               {p.tech}
             </p>
 
-            <div style={{ marginTop: "10px" }}>
+            <div style={{ marginTop: "12px" }}>
               {p.github && <a href={p.github} target="_blank">GitHub</a>}
-              {" "}
               {p.live && <a href={p.live} target="_blank">Live</a>}
             </div>
 

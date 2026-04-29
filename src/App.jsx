@@ -13,11 +13,17 @@ function App() {
 <>
   <Navbar />
   <Home />
+  <hr />
   <About />
+  <hr />
   <Projects />
+  <hr />
   <Skills />
+  <hr />
   <Experience />
+  <hr />
   <Activities />
+  <hr />
   <Contact />
 </>
   );

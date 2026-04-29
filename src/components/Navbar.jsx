@@ -20,14 +20,15 @@ export default function Navbar() {
       padding: "15px",
       textAlign: "center",
       transition: "0.3s",
-      background: scrolled ? "rgba(15,15,15,0.9)" : "transparent",
+      background: scrolled ? "rgba(15,15,15,0.85)" : "transparent",
       backdropFilter: scrolled ? "blur(10px)" : "none",
       borderBottom: scrolled ? "1px solid #222" : "none",
       zIndex: 1000
     }}>
-      <a href="#" style={{ margin: "0 15px" }}>Home</a>
-      <a href="#projects" style={{ margin: "0 15px" }}>Projects</a>
-      <a href="#contact" style={{ margin: "0 15px" }}>Contact</a>
+      <a href="#">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
     </nav>
   );
 }
